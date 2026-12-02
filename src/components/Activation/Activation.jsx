@@ -8,6 +8,7 @@ import { pricingApi } from '../../lib/services'
 import { invalidate } from '../../lib/resource'
 import { notify } from '../../lib/notify'
 import { priceValue, usePaymentKeys, usePrice } from '../../lib/dashboardData'
+import EasyKashCard from './EasyKashCard'
 
 function PriceCard() {
   const price = usePrice()
@@ -41,7 +42,7 @@ function PriceCard() {
 
   return (
     <Card>
-      <CardHeader icon={Tag} title="Activation price" description="Yearly subscription price customers pay to activate Servo." />
+      <CardHeader icon={Tag} title="Card price (Stripe)" description="Yearly subscription price for card payments (charged in EUR)." />
       <form onSubmit={submit} noValidate className="p-4 sm:p-5">
         {price.loading ? (
           <Skeleton className="h-10 w-full max-w-xs" />
@@ -168,6 +169,7 @@ export default function Activation() {
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
         <PriceCard />
         <KeysCard />
+        <EasyKashCard />
       </div>
     </>
   )

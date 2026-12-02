@@ -13,6 +13,7 @@ import {
   Settings,
   UserPlus,
   Users,
+  Wallet,
 } from 'lucide-react'
 
 // Single source of truth for the sidebar, page titles and breadcrumbs.
@@ -47,6 +48,7 @@ export const NAV = [
         icon: ReceiptText,
         match: (path, params) => path === '/layout/customer' && params.get('tab') !== 'devices',
       },
+      { label: 'Online payments', to: '/layout/payments', icon: Wallet, match: (path) => path === '/layout/payments' },
     ],
   },
   {

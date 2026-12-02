@@ -16,6 +16,7 @@ import Credits from './components/Credits/Credits'
 import Codes from './components/Codes/Codes'
 import ProviderPlaylists from './components/ProviderPlaylists/ProviderPlaylists'
 import Packages from './components/Packages/Packages'
+import Payments from './components/Payments/Payments'
 
 const routes = createBrowserRouter([
 
@@ -108,6 +109,13 @@ const routes = createBrowserRouter([
         element:
           <ProtectedRoutes>
             <ProviderPlaylists />
+          </ProtectedRoutes>
+      },
+      {
+        path: "payments",
+        element:
+          <ProtectedRoutes>
+            <Payments />
           </ProtectedRoutes>
       },
       {

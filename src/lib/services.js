@@ -121,3 +121,17 @@ export const adminsApi = {
   create: (body) => request('/admin/register', { method: 'POST', body }),
   remove: (id) => request(`/admin/admins/${id}`, { method: 'DELETE' }),
 }
+
+// Telegram business notifications: configuration state (no secrets) and a test message.
+export const telegramApi = {
+  status: (opts) => request('/admin/telegram/status', opts),
+  test: () => request('/admin/telegram/test', { method: 'POST', body: {} }),
+}
+
+// EasyKash cash payments (Fawry / Aman). Status never includes the keys.
+export const easykashApi = {
+  status: (opts) => request('/admin/payments/easykash/status', opts),
+  list: (params, opts) => request(`/admin/payments${qs(params)}`, opts),
+  retry: (id) => request(`/admin/payments/${id}/retry`, { method: 'POST', body: {} }),
+  setPriceEgp: (priceEgp) => request('/price/add', { method: 'POST', body: { priceEgp } }),
+}
