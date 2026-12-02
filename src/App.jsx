@@ -1,5 +1,5 @@
 import Login from './components/Login/Login'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import Customers from './components/Customers/Customers'
 import Layout from './components/Layout/Layout'
 import Reseller from './components/Reseller/Reseller'
@@ -13,6 +13,9 @@ import Overview from './components/Overview/Overview'
 import ResellerDetail, { LegacyResellerCustomerRedirect } from './components/ResellerDetail/ResellerDetail'
 import DeviceLookup from './components/DeviceLookup/DeviceLookup'
 import Credits from './components/Credits/Credits'
+import Codes from './components/Codes/Codes'
+import ProviderPlaylists from './components/ProviderPlaylists/ProviderPlaylists'
+import Packages from './components/Packages/Packages'
 
 const routes = createBrowserRouter([
 
@@ -94,6 +97,27 @@ const routes = createBrowserRouter([
           </ProtectedRoutes>
       },
       {
+        path: "codes",
+        element:
+          <ProtectedRoutes>
+            <Codes />
+          </ProtectedRoutes>
+      },
+      {
+        path: "playlists",
+        element:
+          <ProtectedRoutes>
+            <ProviderPlaylists />
+          </ProtectedRoutes>
+      },
+      {
+        path: "packages",
+        element:
+          <ProtectedRoutes>
+            <Packages />
+          </ProtectedRoutes>
+      },
+      {
         path: "device-lookup",
         element:
           <ProtectedRoutes>
@@ -110,6 +134,8 @@ const routes = createBrowserRouter([
     ]
   },
 
+  // Unknown addresses go to the dashboard (which sends signed-out visitors to the sign-in page).
+  { path: '*', element: <Navigate to="/layout" replace /> },
 ])
 
 function App() {
@@ -123,7 +149,7 @@ function App() {
         newestOnTop
         closeOnClick={false}
         pauseOnFocusLoss={false}
-        theme="light"
+        theme="colored"
       />
     </>
   )

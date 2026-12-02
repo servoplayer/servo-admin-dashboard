@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { ShieldCheck } from 'lucide-react'
+import { isManagedUrl } from '../../lib/playlists'
 import { CalendarClock, Check, Copy, ListVideo, MonitorSmartphone, Power, ScanSearch, Search, Zap } from 'lucide-react'
 import { Card, CardHeader, PageHeader } from '../ui/Card'
 import Badge from '../ui/Badge'
@@ -105,8 +107,17 @@ function DeviceCard({ device, onAction }) {
             <ul className="space-y-2">
               {playlists.map((p, i) => (
                 <li key={p._id ?? i} className="flex items-center gap-1.5 rounded-lg border border-line bg-surface-2 px-3 py-2">
-                  <span className="min-w-0 flex-1 truncate font-mono text-xs text-fg" title={p.url}>{p.url}</span>
-                  <CopyButton value={p.url} label="Copy playlist URL" />
+                  {isManagedUrl(p.url) ? (
+                    <span className="flex min-w-0 flex-1 items-center gap-2 text-xs text-fg">
+                      <ShieldCheck size={14} className="shrink-0 text-success" aria-hidden="true" />
+                      <span className="truncate">{p.name || 'Protected playlist'} · delivered by activation code</span>
+                    </span>
+                  ) : (
+                    <>
+                      <span className="min-w-0 flex-1 truncate font-mono text-xs text-fg" title={p.url}>{p.url}</span>
+                      <CopyButton value={p.url} label="Copy playlist URL" />
+                    </>
+                  )}
                 </li>
               ))}
             </ul>

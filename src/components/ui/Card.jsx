@@ -18,7 +18,7 @@ export function CardHeader({ title, description, actions, className, icon: Icon 
           </span>
         )}
         <div className="min-w-0">
-          <h2 className="text-[15px] font-bold text-fg">{title}</h2>
+          <h2 className="font-display text-[15px] font-semibold tracking-tight text-fg">{title}</h2>
           {description && <p className="mt-0.5 text-[13px] text-muted">{description}</p>}
         </div>
       </div>
@@ -31,7 +31,7 @@ export function PageHeader({ title, description, actions, children }) {
   return (
     <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <h1 className="text-xl font-bold tracking-tight text-fg sm:text-[22px]">{title}</h1>
+        <h1 className="font-display text-2xl font-bold tracking-tight text-fg sm:text-[28px]">{title}</h1>
         {description && <p className="mt-1 max-w-2xl text-sm text-muted">{description}</p>}
         {children}
       </div>

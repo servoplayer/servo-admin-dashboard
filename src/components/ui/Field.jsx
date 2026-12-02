@@ -100,3 +100,27 @@ export function SearchInput({ value, onChange, placeholder = 'Search', label, cl
     </div>
   )
 }
+
+/** Native select styled like Input (keyboard and screen-reader friendly by default). */
+export const Select = forwardRef(function Select({ className, invalid, children, ...props }, ref) {
+  const isInvalid = invalid ?? props['aria-invalid']
+  return (
+    <div className="relative">
+      <select
+        ref={ref}
+        className={cx(inputClass, isInvalid ? invalidClass : validClass, 'h-10 appearance-none pr-9', className)}
+        {...props}
+      >
+        {children}
+      </select>
+      <svg
+        className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+      </svg>
+    </div>
+  )
+})

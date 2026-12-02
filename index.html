@@ -2,19 +2,21 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="./src/assets/Image/servologo.png" />
+    <link rel="icon" type="image/png" href="./src/assets/Image/servo-mark.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#022E5F" />
-    <title>Servo Admin</title>
+    <meta name="theme-color" content="#060F1C" />
+    <title>SERVO Player Panel · Admin</title>
+    <meta name="description" content="Manage SERVO Player devices, activation codes, playlists, resellers and credits." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <script type="text/javascript">
       // Apply the saved (or system) theme before first paint to avoid a flash.
       (function () {
         try {
           var saved = localStorage.getItem('servo-theme');
-          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          // Dark is the default; a saved choice wins.
+          var dark = saved ? saved === 'dark' : true;
           if (dark) document.documentElement.classList.add('dark');
         } catch (e) {}
       })();

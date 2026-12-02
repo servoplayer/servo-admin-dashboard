@@ -7,10 +7,11 @@ import { useShell } from '../Layout/ShellContext'
 import { useTheme } from '../../lib/theme'
 import { logOut } from '../../lib/api'
 import { cx } from '../ui/cx'
+import { searchTarget } from '../../lib/search'
 
 const iconBtn = 'relative flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-fg'
 
-/** Global search: looks up devices by MAC address through the real device search. */
+/** Global search box in the top bar. */
 function MacSearch() {
   const navigate = useNavigate()
   const [value, setValue] = useState('')
@@ -30,22 +31,21 @@ function MacSearch() {
 
   const submit = (e) => {
     e.preventDefault()
-    const q = value.trim()
-    navigate(`/layout/customer?tab=devices${q ? `&q=${encodeURIComponent(q)}` : ''}`)
+    navigate(searchTarget(value))
     setValue('')
     inputRef.current?.blur()
   }
 
   return (
-    <form onSubmit={submit} role="search" className="relative hidden w-full max-w-xs md:block">
+    <form onSubmit={submit} role="search" className="relative hidden w-full max-w-sm md:block">
       <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-subtle" aria-hidden="true" />
       <input
         ref={inputRef}
         type="search"
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        placeholder="Find device by MAC address"
-        aria-label="Find device by MAC address"
+        placeholder="Search MAC address or activation code…"
+        aria-label="Search devices by MAC address or activation codes"
         className="h-9 w-full rounded-lg border border-line bg-surface-2 pl-9 pr-9 text-sm text-fg placeholder:text-subtle focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/25 [&::-webkit-search-cancel-button]:hidden"
       />
       <kbd className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded border border-line bg-surface px-1.5 text-2xs font-semibold text-subtle">/</kbd>
@@ -154,7 +154,7 @@ function UserMenu() {
       className="w-60 p-1.5"
       trigger={(p) => (
         <button type="button" {...p} className="flex items-center gap-2 rounded-lg py-1 pl-1 pr-1.5 hover:bg-surface-2" aria-label="Account menu">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-[13px] font-bold uppercase text-brand-fg">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-brand text-[13px] font-bold uppercase text-white">
             {initial}
           </span>
           <span className="hidden max-w-[140px] truncate text-[13px] font-semibold text-fg lg:block">{admin?.userName}</span>
@@ -193,7 +193,7 @@ export default function Topbar({ onOpenMobile }) {
   }, [meta.title])
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur supports-[backdrop-filter]:bg-surface/80">
+    <header className="sticky top-0 z-30 border-b border-line bg-canvas/85 backdrop-blur-md supports-[backdrop-filter]:bg-canvas/70">
       <div className="flex h-16 items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8">
         <button
           type="button"
@@ -215,7 +215,7 @@ export default function Topbar({ onOpenMobile }) {
               </>
             )}
           </nav>
-          <p className="truncate text-[15px] font-bold text-fg sm:text-base">{meta.title}</p>
+          <p className="truncate font-display text-[15px] font-semibold tracking-tight text-fg sm:text-base">{meta.title}</p>
         </div>
 
         <MacSearch />

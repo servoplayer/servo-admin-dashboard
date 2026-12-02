@@ -28,6 +28,9 @@ export default {
           fg: token('brand-fg'),
         },
         sky: { DEFAULT: token('sky') },
+        electric: token('electric'),
+        'sidebar-fg': token('sidebar-fg'),
+        chart: { 1: token('chart-1'), 2: token('chart-2'), 3: token('chart-3'), 4: token('chart-4'), 5: token('chart-5') },
         // Logo blue, identical in both themes; used on the always-navy sidebar.
         servo: '#0056BC',
         navy: {
@@ -42,7 +45,8 @@ export default {
         attention: token('attention'),
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['"Space Grotesk"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
       fontSize: {
@@ -51,6 +55,7 @@ export default {
       boxShadow: {
         card: '0 1px 2px rgb(var(--shadow) / 0.06), 0 1px 1px rgb(var(--shadow) / 0.04)',
         pop: '0 12px 32px -8px rgb(var(--shadow) / 0.28), 0 2px 6px rgb(var(--shadow) / 0.08)',
+        glow: '0 8px 30px -12px rgb(var(--electric) / 0.45)',
       },
       keyframes: {
         'fade-in': { from: { opacity: 0 }, to: { opacity: 1 } },

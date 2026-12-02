@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { CalendarClock, Check, Copy, Power, Zap } from 'lucide-react'
+import { CalendarClock, Check, Copy, Power, ShieldCheck, Zap } from 'lucide-react'
+import { isManagedUrl } from '../../lib/playlists'
 import { Card } from '../ui/Card'
 import Badge from '../ui/Badge'
 import Button from '../ui/Button'
@@ -16,6 +17,13 @@ const pick = (data) => ({ items: data?.users, totalPages: data?.totalPages })
 function PlaylistUrl({ url }) {
   const [copied, setCopied] = useState(false)
   if (!url) return <span className="text-subtle">—</span>
+  if (isManagedUrl(url)) {
+    return (
+      <span className="inline-flex items-center gap-1.5 text-[13px] text-muted">
+        <ShieldCheck size={14} className="text-success" aria-hidden="true" /> Protected (activation code)
+      </span>
+    )
+  }
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url)

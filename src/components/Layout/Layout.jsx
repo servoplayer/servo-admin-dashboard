@@ -63,7 +63,7 @@ export default function Layout() {
         mobileOpen={mobileOpen}
         onCloseMobile={closeMobile}
       />
-      <div className={cx('flex min-h-screen flex-col transition-[padding] duration-200', collapsed ? 'lg:pl-[72px]' : 'lg:pl-[248px]')}>
+      <div className={cx('flex min-h-screen flex-col transition-[padding] duration-200', collapsed ? 'lg:pl-[76px]' : 'lg:pl-[256px]')}>
         <Topbar onOpenMobile={() => setMobileOpen(true)} />
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-5 focus:outline-none sm:px-6 sm:py-6 lg:px-8">
           <Outlet />

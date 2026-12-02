@@ -3,7 +3,8 @@ import { Loader2 } from 'lucide-react'
 import { cx } from './cx'
 
 const variants = {
-  primary: 'bg-brand text-brand-fg hover:bg-brand-hover shadow-card',
+  primary: 'bg-gradient-brand text-white shadow-glow hover:brightness-110 active:brightness-95',
+  solid: 'bg-brand text-brand-fg hover:bg-brand-hover shadow-card',
   secondary: 'bg-surface text-fg border border-line-strong hover:bg-surface-2 hover:border-subtle/60',
   ghost: 'text-muted hover:text-fg hover:bg-surface-2',
   danger: 'bg-danger text-white hover:bg-danger-hover shadow-card dark:text-canvas',

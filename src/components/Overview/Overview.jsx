@@ -12,11 +12,15 @@ import {
   Plus,
   ReceiptText,
   Search,
+  Coins,
+  GitBranch,
+  ListVideo,
+  Package,
   Tag,
   UserPlus,
   Users,
 } from 'lucide-react'
-import { Card, CardHeader, PageHeader } from '../ui/Card'
+import { Card, CardHeader } from '../ui/Card'
 import Button from '../ui/Button'
 import Badge from '../ui/Badge'
 import { EmptyState, ErrorState, Skeleton } from '../ui/States'
@@ -24,6 +28,10 @@ import { SkeletonRows, Table, TableMessage, Td, Th, Tr } from '../ui/Table'
 import { useShell } from '../Layout/ShellContext'
 import useDeviceActions from '../Devices/useDeviceActions'
 import OverviewCharts from './OverviewCharts'
+import RecentActivity from './RecentActivity'
+import StatTile from '../ui/StatTile'
+import { useResource } from '../../lib/resource'
+import { codesApi } from '../../lib/services'
 import { isSubReseller } from '../../lib/resellers'
 import {
   priceValue,
@@ -54,52 +62,23 @@ function greeting() {
   return 'Good evening'
 }
 
-function Kpi({ label, icon: Icon, value, sub, to, loading, error, tone }) {
-  const body = (
-    <>
-      <div className="flex items-center justify-between">
-        <p className="truncate text-[13px] font-semibold text-muted">{label}</p>
-        <span
-          className={cx(
-            'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
-            tone === 'danger' ? 'bg-danger-soft text-danger' : tone === 'warning' ? 'bg-warning-soft text-warning' : 'bg-brand-soft text-brand',
-          )}
-        >
-          <Icon size={16} aria-hidden="true" />
-        </span>
-      </div>
-      {loading ? (
-        <>
-          <Skeleton className="mt-3 h-7 w-20" />
-          <Skeleton className="mt-2 h-3 w-32" />
-        </>
-      ) : error ? (
-        <p className="mt-3 text-[13px] text-danger">Unavailable — {error}</p>
-      ) : (
-        <>
-          <p className="mt-2 truncate text-xl font-bold tracking-tight text-fg tabular sm:text-2xl">{value}</p>
-          {sub && <p className="mt-1 line-clamp-2 text-xs text-muted sm:truncate">{sub}</p>}
-        </>
-      )}
-    </>
-  )
-  const cls = 'block min-w-0 rounded-xl border border-line bg-surface p-3.5 shadow-card transition-colors sm:p-4'
-  return to ? (
-    <Link to={to} className={cx(cls, 'hover:border-brand/40')}>
-      {body}
-    </Link>
-  ) : (
-    <div className={cls}>{body}</div>
-  )
-}
-
 const QUICK_ACTIONS = [
+  { label: 'Generate activation codes', hint: 'Codes for a protected playlist', icon: KeyRound, to: '/layout/codes?new=1' },
+  { label: 'Add a playlist', hint: 'Encrypted, never shown to customers', icon: ListVideo, to: '/layout/playlists?new=1' },
   { label: 'Activate a device', hint: 'Start a yearly subscription', icon: Plus, to: '/layout/customer?tab=devices' },
   { label: 'Look up a device', hint: 'Status, playlist and actions by MAC', icon: Search, to: '/layout/device-lookup' },
   { label: 'Add a reseller', hint: 'Create a partner account', icon: UserPlus, to: '/layout/reseller?new=1' },
   { label: 'Review transactions', hint: 'Payments and expiry dates', icon: ReceiptText, to: '/layout/customer?tab=transactions' },
   { label: 'Update pricing', hint: 'Activation price & keys', icon: Tag, to: '/layout/activation' },
-  { label: 'Edit app content', hint: 'FAQs, terms, privacy', icon: FileText, to: '/layout/editContent' },
+  { label: 'Credit packages', hint: 'Pricing shown on the website', icon: Package, to: '/layout/packages' },
+  { label: 'Edit website content', hint: 'FAQs and legal pages', icon: FileText, to: '/layout/editContent' },
+]
+
+const HEADER_ACTIONS = [
+  { label: 'Generate codes', icon: KeyRound, to: '/layout/codes?new=1' },
+  { label: 'Add playlist', icon: ListVideo, to: '/layout/playlists?new=1' },
+  { label: 'Add reseller', icon: UserPlus, to: '/layout/reseller?new=1' },
+  { label: 'Activate device', icon: Plus, to: '/layout/customer?tab=devices' },
 ]
 
 export default function Overview() {
@@ -112,6 +91,7 @@ export default function Overview() {
   const subs = useRecentSubscriptions()
   const resellers = useResellers()
   const { open: openAction, dialogs } = useDeviceActions()
+  const codeStats = useResource('codes:stats', codesApi.stats)
 
   useEffect(() => {
     if (hash === '#attention') document.getElementById('attention')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -121,6 +101,7 @@ export default function Overview() {
   const resellerList = resellers.data?.allResellers ?? []
   const blocked = resellerList.filter((r) => r.block).length
   const subCount = resellerList.filter(isSubReseller).length
+  const networkCredits = resellerList.reduce((sum, r) => sum + (Number(r.subscriptionsNum) || 0), 0)
 
   const p = priceValue(price.data)
   const priceSet = p !== undefined && p !== null && p !== '' && Number(p) > 0
@@ -146,24 +127,30 @@ export default function Overview() {
 
   return (
     <>
-      <PageHeader
-        title={`${greeting()}${admin?.userName ? `, ${admin.userName}` : ''}`}
-        description="Account health, what needs attention, and the latest activity across Servo."
-        actions={
-          <>
-            <Button variant="secondary" icon={UserPlus} onClick={() => navigate('/layout/reseller?new=1')}>
-              New reseller
-            </Button>
-            <Button icon={Plus} onClick={() => navigate('/layout/customer?tab=devices')}>
-              Activate device
-            </Button>
-          </>
-        }
-      />
+      <div className="relative mb-6 overflow-hidden rounded-2xl border border-line bg-gradient-card p-5 shadow-card sm:p-6">
+        <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-electric/15 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-28 left-1/3 h-56 w-56 rounded-full bg-brand/15 blur-3xl" aria-hidden="true" />
+        <div className="relative flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0">
+            <p className="text-2xs font-semibold uppercase tracking-[0.22em] text-electric">{greeting()}</p>
+            <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-fg sm:text-[30px]">
+              Welcome back{admin?.userName ? `, ${admin.userName}` : ''}
+            </h1>
+            <p className="mt-1 text-sm text-muted">Here&apos;s what&apos;s flowing through your SERVO network today.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {HEADER_ACTIONS.map((a, i) => (
+              <Button key={a.label} size="sm" variant={i === 0 ? 'primary' : 'secondary'} icon={a.icon} onClick={() => navigate(a.to)}>
+                {a.label}
+              </Button>
+            ))}
+          </div>
+        </div>
+      </div>
 
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-        <Kpi
-          label="Devices"
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">
+        <StatTile
+          label="Total devices"
           icon={MonitorSmartphone}
           to="/layout/customer?tab=devices"
           loading={devices.loading}
@@ -173,38 +160,57 @@ export default function Overview() {
             exactDeviceTotal !== undefined
               ? 'Registered devices'
               : deviceTotalPages > 1
-                ? `${deviceTotalPages} pages · ${subscribedOnPage} of ${deviceList.length} subscribed on page 1`
+                ? `${deviceTotalPages} pages · ${subscribedOnPage} subscribed on page 1`
                 : `${subscribedOnPage} subscribed`
           }
         />
-        <Kpi
+        <StatTile
+          label="Devices on codes"
+          icon={KeyRound}
+          tone="electric"
+          to="/layout/codes?status=activated"
+          loading={codeStats.loading}
+          error={codeStats.error}
+          value={formatNumber(codeStats.data?.activeDevices ?? 0)}
+          sub={`${formatNumber(codeStats.data?.unused ?? 0)} unused codes`}
+        />
+        <StatTile
           label="Resellers"
           icon={Users}
-          to="/layout/reseller"
+          to="/layout/reseller?type=main"
           loading={resellers.loading}
           error={resellers.error}
-          value={formatNumber(resellerList.length)}
-          sub={`${formatNumber(resellerList.length - subCount)} main · ${formatNumber(subCount)} sub${blocked ? ` · ${blocked} blocked` : ''}`}
+          value={formatNumber(resellerList.length - subCount)}
+          sub={blocked ? `${blocked} blocked` : 'Main accounts'}
         />
-        <Kpi
+        <StatTile
+          label="Sub-resellers"
+          icon={GitBranch}
+          to="/layout/reseller?type=sub"
+          loading={resellers.loading}
+          error={resellers.error}
+          value={formatNumber(subCount)}
+          sub="In network"
+        />
+        <StatTile
+          label="Reseller credits"
+          icon={Coins}
+          tone="success"
+          to="/layout/credits"
+          loading={resellers.loading}
+          error={resellers.error}
+          value={formatNumber(networkCredits)}
+          sub="Available across accounts"
+        />
+        <StatTile
           label="Activation price"
           icon={Tag}
+          tone={priceSet ? 'brand' : 'warning'}
           to="/layout/activation"
           loading={price.loading}
           error={price.error}
-          tone={priceSet ? undefined : 'warning'}
           value={priceSet ? formatAmount(p) : 'Not set'}
-          sub="Per yearly subscription"
-        />
-        <Kpi
-          label="Payment setup"
-          icon={KeyRound}
-          to="/layout/activation"
-          loading={keys.loading}
-          error={keys.status === 404 ? '' : keys.error}
-          tone={keysMissing ? 'danger' : undefined}
-          value={keysMissing ? 'Incomplete' : 'Ready'}
-          sub={keysMissing ? 'Publishable or secret key missing' : 'Publishable & secret keys saved'}
+          sub={keysMissing ? 'Payment keys missing' : 'Per yearly subscription'}
         />
       </div>
 
@@ -350,7 +356,9 @@ export default function Overview() {
           </Card>
         </div>
 
-        <Card className="self-start">
+        <div className="space-y-5 self-start">
+        <RecentActivity />
+        <Card>
           <CardHeader title="Quick actions" description="Jump straight into frequent tasks." />
           <ul className="grid grid-cols-1 gap-1 p-2 sm:grid-cols-2 xl:grid-cols-1">
             {QUICK_ACTIONS.map((a) => (
@@ -360,7 +368,7 @@ export default function Overview() {
                   state={a.focusSearch ? { focusSearch: true } : undefined}
                   className="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-surface-2"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-brand-fg">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand transition-colors group-hover:bg-gradient-brand group-hover:text-white">
                     <a.icon size={17} aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -373,6 +381,7 @@ export default function Overview() {
             ))}
           </ul>
         </Card>
+        </div>
       </div>
 
       {dialogs}

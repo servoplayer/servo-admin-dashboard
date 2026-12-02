@@ -1,4 +1,5 @@
-export const API_BASE = 'https://servo-back.onrender.com'
+// Production API by default; VITE_API_URL overrides it for local or staging builds.
+export const API_BASE = import.meta.env?.VITE_API_URL || 'https://servo-back.onrender.com'
 
 const TOKEN_KEY = 'authToken'
 

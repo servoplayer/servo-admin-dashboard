@@ -72,3 +72,52 @@ export const contentApi = {
   getDemo: (opts) => request('/demo/get', { auth: false, ...opts }),
   setDemo: (url) => request('/demo/add', { method: 'POST', body: { url } }),
 }
+
+// Recent activity feed for the overview (GET /admin/activity, read-only).
+export const activityApi = {
+  recent: (limit = 12, opts) => request(`/admin/activity${qs({ limit })}`, opts),
+}
+
+// Activation codes (src/modules/provisioning on the API). The full code is
+// only returned when it is generated or opened in the details view; lists get
+// a masked code.
+export const codesApi = {
+  list: (params, opts) => request(`/admin/codes${qs(params)}`, opts),
+  stats: (opts) => request('/admin/codes/stats', opts),
+  details: (id, opts) => request(`/admin/codes/${id}`, opts),
+  generate: (body) => request('/admin/codes', { method: 'POST', body }),
+  revoke: (id) => request(`/admin/codes/${id}/revoke`, { method: 'POST', body: {} }),
+  suspend: (id) => request(`/admin/codes/${id}/suspend`, { method: 'POST', body: {} }),
+  reactivate: (id) => request(`/admin/codes/${id}/reactivate`, { method: 'POST', body: {} }),
+  resetDevice: (id, userId) => request(`/admin/codes/${id}/resetDevice`, { method: 'POST', body: { userId } }),
+  removeDevice: (id, userId) => request(`/admin/codes/${id}/removeDevice`, { method: 'POST', body: { userId } }),
+  changePlaylist: (id, providerPlaylistId) => request(`/admin/codes/${id}/playlist`, { method: 'POST', body: { providerPlaylistId } }),
+  transfer: (id, ownerId) => request(`/admin/codes/${id}/transfer`, { method: 'POST', body: { ownerId } }),
+  update: (id, body) => request(`/admin/codes/${id}`, { method: 'PUT', body }),
+}
+
+// Protected provider playlists. Connection details are encrypted on the
+// server; `reveal` is the only call that returns them (audited).
+export const providerPlaylistsApi = {
+  list: (params, opts) => request(`/admin/playlists${qs(params)}`, opts),
+  usable: (opts) => request('/admin/playlists/usable', opts),
+  create: (body) => request('/admin/playlists', { method: 'POST', body }),
+  update: (id, body) => request(`/admin/playlists/${id}`, { method: 'PUT', body }),
+  reveal: (id) => request(`/admin/playlists/${id}/secret`),
+  assign: (id, resellerIds) => request(`/admin/playlists/${id}/assign`, { method: 'POST', body: { resellerIds } }),
+}
+
+// Reseller credit packages shown on the public website.
+export const packagesApi = {
+  list: (opts) => request('/admin/creditPackages', opts),
+  create: (body) => request('/admin/creditPackages', { method: 'POST', body }),
+  update: (id, body) => request(`/admin/creditPackages/${id}`, { method: 'PUT', body }),
+  remove: (id) => request(`/admin/creditPackages/${id}`, { method: 'DELETE' }),
+}
+
+// Administrator accounts (Settings > Administrators).
+export const adminsApi = {
+  list: (opts) => request('/admin/admins', opts),
+  create: (body) => request('/admin/register', { method: 'POST', body }),
+  remove: (id) => request(`/admin/admins/${id}`, { method: 'DELETE' }),
+}

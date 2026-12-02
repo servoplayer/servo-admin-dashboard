@@ -3,80 +3,115 @@
 @tailwind utilities;
 
 /*
- * Servo design tokens.
- * Sampled from src/assets/Image/servologo.png:
- *   #0056BC  Servo blue  – dominant body of the play mark
- *   #11B1F0  Sky         – bright end of the gradient (tip)
- *   #022E5F  Deep navy   – shadow of the folded corner
- *   #1446A0  Indigo      – mid-tone of the fold
+ * SERVO design tokens, shared with the public website (servoPlayerWebsite/src/index.css).
+ * Palette: deep navy surfaces, SERVO blue primary and an "electric" cyan accent,
+ * taken from the SERVO logo gradient (#0056BC -> #11B1F0).
  * Values are space-separated RGB so Tailwind can apply opacity modifiers.
+ * Dark is the default theme; light keeps the same hues.
  */
 :root {
   --canvas: 243 246 250;
   --surface: 255 255 255;
-  --surface-2: 247 249 252;
-  --line: 223 230 239;
-  --line-strong: 199 210 224;
-  --fg: 11 27 46;
-  --muted: 84 99 120;
-  --subtle: 102 116 138;
-  --shadow: 2 46 95;
+  --surface-2: 241 245 249;
+  --line: 218 225 233;
+  --line-strong: 196 205 216;
+  --fg: 13 24 36;
+  --muted: 82 95 111;
+  --subtle: 105 118 134;
+  --shadow: 13 24 36;
 
-  --brand: 0 86 188;
-  --brand-hover: 0 71 156;
-  --brand-soft: 230 239 250;
+  --brand: 0 90 200;
+  --brand-hover: 0 73 175;
+  --brand-soft: 225 236 250;
   --brand-fg: 255 255 255;
-  --sky: 17 177 240;
-  --navy: 2 46 95;
-  --navy-2: 7 58 115;
-  --navy-line: 20 70 160;
+  --sky: 0 108 168;
+  --electric: 0 140 200;
 
-  --success: 4 120 87;
-  --success-soft: 222 245 236;
-  --warning: 161 83 4;
-  --warning-soft: 254 241 220;
-  --danger: 196 38 52;
-  --danger-hover: 165 28 41;
-  --danger-soft: 253 230 232;
-  --info: 0 86 188;
-  --info-soft: 230 239 250;
-  --attention: 251 191 36;
+  /* The sidebar is navy in both themes. */
+  --navy: 8 18 32;
+  --navy-2: 17 32 50;
+  --navy-line: 28 42 58;
+  --sidebar-fg: 235 241 247;
+
+  --success: 0 116 36;
+  --success-soft: 220 245 228;
+  --warning: 161 97 0;
+  --warning-soft: 254 242 218;
+  --danger: 201 47 51;
+  --danger-hover: 170 32 37;
+  --danger-soft: 253 230 231;
+  --info: 0 108 168;
+  --info-soft: 222 241 251;
+  --attention: 245 158 9;
+
+  --chart-1: 0 90 200;
+  --chart-2: 0 140 200;
+  --chart-3: 0 140 60;
+  --chart-4: 214 138 0;
+  --chart-5: 201 47 51;
 
   color-scheme: light;
 }
 
 .dark {
-  --canvas: 6 15 28;
-  --surface: 12 25 43;
-  --surface-2: 17 33 55;
-  --line: 30 50 78;
-  --line-strong: 45 70 104;
-  --fg: 230 237 246;
-  --muted: 156 172 194;
-  --subtle: 112 130 155;
+  --canvas: 7 13 19;
+  --surface: 16 26 39;
+  --surface-2: 21 32 45;
+  --line: 38 52 68;
+  --line-strong: 53 68 85;
+  --fg: 245 247 249;
+  --muted: 148 163 184;
+  --subtle: 115 129 149;
   --shadow: 0 0 0;
 
-  --brand: 64 145 240;
-  --brand-hover: 98 165 245;
-  --brand-soft: 14 36 68;
-  --brand-fg: 4 18 36;
-  --sky: 56 196 245;
-  --navy: 4 16 32;
-  --navy-2: 10 30 56;
-  --navy-line: 26 52 88;
+  --brand: 0 109 221;
+  --brand-hover: 46 132 239;
+  --brand-soft: 23 42 65;
+  --brand-fg: 255 255 255;
+  --sky: 0 184 241;
+  --electric: 0 184 241;
 
-  --success: 52 199 140;
-  --success-soft: 10 52 40;
-  --warning: 245 176 70;
-  --warning-soft: 60 40 10;
-  --danger: 248 113 120;
-  --danger-hover: 252 140 146;
-  --danger-soft: 64 20 26;
-  --info: 98 165 245;
-  --info-soft: 14 36 68;
-  --attention: 251 191 36;
+  --navy: 6 16 28;
+  --navy-2: 17 32 50;
+  --navy-line: 28 42 58;
+  --sidebar-fg: 245 247 249;
+
+  --success: 34 197 94;
+  --success-soft: 12 45 30;
+  --warning: 245 158 9;
+  --warning-soft: 55 38 8;
+  --danger: 248 82 90;
+  --danger-hover: 252 120 126;
+  --danger-soft: 60 16 20;
+  --info: 0 184 241;
+  --info-soft: 10 40 58;
+  --attention: 245 158 9;
+
+  --chart-1: 0 109 221;
+  --chart-2: 0 184 241;
+  --chart-3: 34 197 94;
+  --chart-4: 245 158 9;
+  --chart-5: 248 82 90;
 
   color-scheme: dark;
+}
+
+@layer utilities {
+  .bg-gradient-brand {
+    background-image: linear-gradient(135deg, rgb(var(--brand)), rgb(var(--electric)));
+  }
+  .bg-gradient-card {
+    background-image: linear-gradient(160deg, rgb(var(--surface)), rgb(var(--surface-2) / 0.85));
+  }
+  .text-gradient-brand {
+    background-image: linear-gradient(100deg, rgb(var(--brand)), rgb(var(--electric)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-glow {
+    box-shadow: 0 8px 30px -12px rgb(var(--electric) / 0.45);
+  }
 }
 
 @layer base {
